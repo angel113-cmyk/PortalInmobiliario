@@ -80,21 +80,27 @@ namespace PortalInmobiliario.Controllers
 
         // GET: Inmuebles/Details/5
         public async Task<IActionResult> Details(int? id)
-        {
+        {   
             if (id == null)
             {
                 return NotFound();
-            }
+        }
 
-            var inmueble = await _context.Inmuebles
-                .FirstOrDefaultAsync(m => m.Id == id && m.Activo);
+        var inmueble = await _context.Inmuebles
+        .FirstOrDefaultAsync(m => m.Id == id && m.Activo);
 
-            if (inmueble == null)
+        if (inmueble == null)
             {
                 return NotFound();
             }
 
-            return View(inmueble);
+    // Verificar si tiene reserva activa
+        var tieneReservaActiva = await _context.Reservas
+        .AnyAsync(r => r.InmuebleId == id && r.FechaExpiracion > DateTime.Now);
+
+        ViewBag.TieneReservaActiva = tieneReservaActiva;
+
+        return View(inmueble);
         }
     }
 }
