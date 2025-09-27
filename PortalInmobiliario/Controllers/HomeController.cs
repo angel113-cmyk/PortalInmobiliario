@@ -23,6 +23,17 @@ public class HomeController : Controller
         return View();
     }
 
+    
+    public IActionResult Inmuebles()
+    {
+        return View();
+    }
+
+    public IActionResult Visitas()
+    {
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
