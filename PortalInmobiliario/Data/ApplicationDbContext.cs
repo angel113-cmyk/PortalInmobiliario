@@ -39,7 +39,7 @@ namespace PortalInmobiliario.Data
             builder.Entity<Visita>(entity =>
             {
                 // FechaInicio debe ser menor que FechaFin
-                entity.HasCheckConstraint("CK_Visita_Fechas", "[FechaInicio] < [FechaFin]");
+                entity.ToTable(tb => tb.HasCheckConstraint("CK_Visita_Fechas", "[FechaInicio] < [FechaFin]"));
             });
 
             // No se pueden crear restricciones directas para "no visitas solapadas" 
